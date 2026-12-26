@@ -21,6 +21,7 @@ const T={
 'cara a cara es simétrico y va de 0 a 100'(){for(let i=0;i<P.length;i+=7){const a=P[i],b=P[(i*13+5)%P.length],x=J.duelo(a,b),y=J.duelo(b,a);assert.equal(x.km,y.km);assert.equal(x.ind.total,y.ind.total);assert(x.ind.total>=0&&x.ind.total<=100)}assert.equal(J.duelo(P[0],P[0]).ind.total,100)},
 'solidez, elencos y colecciones'(){const n={};P.forEach(p=>{const s=J.solidez(p);assert(s.total>=3&&s.igual<=s.total);n[s.nivel]=(n[s.nivel]||0)+1});assert.equal(Object.keys(n).length,3);const a=J.analiza(gente('Parásitos'));assert.equal(a.n,3);assert(a.lejos[0]>10);assert.equal(J.analiza([]).n,0);J.COLECCIONES.forEach(c=>assert(P.filter(c.f).length>=5,c.t))},
 'cada recomendación trae motivo y no se repite'(){for(const f of L){const r=J.recomienda(f,L,gente);assert.equal(r.length,3,f.titulo);assert(r.every(z=>z.m.length&&z.f.id!=f.id));assert.equal(new Set(r.map(z=>z.f.id)).size,3)}},
+'index.html pide la última versión de cada archivo'(){assert(require('./version.js').alDia(),'corre: node herramientas/version.js')},
 'los datos malos no botan la página'(){assert.equal(J.validaPersonaje({n:'X'}),null);const p=J.validaPersonaje({n:'X',p:'Y',e:99,m:null,l:['no-existe']});assert.equal(p.e,4);assert.deepEqual(p.m,[5,5,5,5,5]);assert.deepEqual(p.l,[]);const f=J.fichaDe('Película nueva',p);assert.equal(f.sinopsis,null);assert.equal(J.duracion(null),null);assert.equal(J.duracion(60),'aprox. 1 h')}
 };
 let mal=0;for(const k in T){try{T[k]();console.log('bien  '+k)}catch(e){mal++;console.error('FALLA '+k+'\n      '+e.message)}}

@@ -2,7 +2,7 @@
 
 Si los personajes del cine vivieran en Santiago, ¿en qué comuna caerían?
 
-Página interactiva que toma personajes de 100 películas, infiere su grupo socioeconómico (GSE) a partir de la trama y los ubica en las 34 comunas del Gran Santiago, con su casa, sus panoramas y sus picadas. La idea es acercar las ciencias sociodemográficas y territoriales a la gente, con humor y sin tecnicismos.
+Página interactiva que toma personajes de 140 películas, infiere su grupo socioeconómico (GSE) a partir de la trama y los ubica en las 34 comunas del Gran Santiago, con su casa, sus panoramas y sus picadas. La idea es acercar las ciencias sociodemográficas y territoriales a la gente, con humor y sin tecnicismos.
 
 ## Verla
 
@@ -39,6 +39,7 @@ El código va en cuatro capas, cada una en su archivo. Es HTML, CSS y JavaScript
 |---|---|
 | `herramientas/revisar.js` | Revisa que los datos estén completos |
 | `herramientas/fijar_comunas.js` | Fija la comuna de los personajes nuevos |
+| `herramientas/version.js` | Marca la versión de cada archivo en `index.html`. Córrelo siempre antes de subir |
 | `herramientas/pruebas.js` | Prueba modelo, filtros, enlaces y datos malos |
 | `herramientas/prueba_navegador.py` | Opcional: recorre la página en escritorio y celular |
 | `herramientas/generar_geo.py`, `generar_gse.py` | Vuelven a generar `geo.js` y `gse.js` |
@@ -71,6 +72,7 @@ Después corre:
 ```bash
 node herramientas/revisar.js
 node herramientas/fijar_comunas.js
+node herramientas/version.js
 node herramientas/pruebas.js
 ```
 

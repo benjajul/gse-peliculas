@@ -25,9 +25,12 @@ En uno o dos minutos queda en <https://benjajul.github.io/gse-peliculas/>.
 ## 3. Actualizar
 
 ```bash
+node herramientas/version.js
 git add .
 git commit -m "Qué cambió"
 git push
 ```
+
+No te saltes `version.js`: sin eso, quien ya visitó la página puede quedar con archivos viejos mezclados con nuevos y ver «Algo falló al armar la página».
 
 Pages se actualiza solo. Si no ves el cambio, recarga con Ctrl+F5.

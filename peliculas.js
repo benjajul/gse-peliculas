@@ -1,6 +1,46 @@
 // ---------- Fichas de películas ----------
 // [título, duración aproximada en minutos (redondeada a 5), géneros, sinopsis propia y sin spoilers]
 const SINOPSIS=[
+["Jerry Maguire", 140, ["Comedia", "Romance", "Deporte"], "Un representante de deportistas escribe lo que de verdad piensa de su pega y se queda con un solo cliente."],
+["Quiero ser como Beckham", 110, ["Comedia", "Deporte"], "Una joven de familia india en Londres juega fútbol a escondidas de sus papás."],
+["Shaolin Soccer", 115, ["Comedia", "Deporte", "Acción"], "Un maestro de kung-fu arma un equipo de fútbol con sus hermanos, que ya habían colgado todo."],
+["El luchador", 110, ["Drama", "Deporte"], "Un luchador que fue famoso en los ochenta sigue subiendo al ring los fines de semana."],
+["Mary Poppins", 140, ["Musical", "Fantasía"], "Una niñera llega volando con el viento del este a poner orden en una casa londinense."],
+["El mago de Oz", 100, ["Musical", "Fantasía", "Aventura"], "Un tornado se lleva a Dorothy y a su perro a un país lleno de colores, y ella solo quiere volver."],
+["El laberinto del fauno", 120, ["Fantasía", "Drama"], "En la España de la posguerra, una niña descubre un laberinto y un fauno que le pone tres pruebas."],
+["Charlie y la fábrica de chocolate", 115, ["Fantasía", "Comedia"], "Cinco niños ganan un boleto dorado para conocer la fábrica de chocolate más misteriosa del mundo."],
+["El joven manos de tijera", 105, ["Fantasía", "Romance", "Drama"], "Una vendedora de cosméticos adopta a un joven con tijeras en vez de manos en un barrio color pastel."],
+["Lady Bird", 95, ["Comedia", "Drama"], "Último año de colegio de una joven que se cambió el nombre y sueña con irse lejos de su ciudad."],
+["El club de los cinco", 95, ["Comedia", "Drama"], "Cinco estudiantes que no se hablan pasan un sábado entero castigados en la biblioteca."],
+["La joven vida de Juno", 95, ["Comedia", "Drama"], "Una adolescente muy ocurrente queda embarazada y busca una familia para la guagua."],
+["La sociedad de los poetas muertos", 130, ["Drama"], "Un profesor de literatura llega a un internado estricto y les enseña a pensar por su cuenta."],
+["El graduado", 105, ["Comedia", "Romance", "Drama"], "Recién titulado y sin planes, un joven se enreda con una amiga de sus papás."],
+["The Truman Show", 105, ["Comedia", "Drama", "Ciencia ficción"], "Un hombre muy simpático empieza a sospechar que su vida perfecta es un programa de televisión."],
+["Cinema Paradiso", 125, ["Drama", "Romance"], "Un director de cine recuerda su infancia en un pueblo de Sicilia y al proyeccionista que le enseñó todo."],
+["Escuela de rock", 110, ["Comedia", "Musical"], "Un músico quebrado se hace pasar por profesor y convierte a su curso en banda de rock."],
+["Mamma Mia!", 110, ["Musical", "Comedia", "Romance"], "Antes de casarse, una joven invita a los tres posibles papás a la isla griega donde vive con su mamá."],
+["Vaselina", 110, ["Musical", "Romance", "Comedia"], "Un amor de verano sigue en el colegio, donde él tiene una fama de duro que cuidar."],
+["Amor sin barreras", 150, ["Musical", "Romance", "Drama"], "Dos jóvenes de bandos enemigos se enamoran en un barrio pobre de Nueva York."],
+["Los que se quedan", 135, ["Comedia", "Drama"], "Un profesor pesado, un alumno castigado y la cocinera pasan juntos las fiestas en un internado vacío."],
+["La vida es bella", 115, ["Comedia", "Drama", "Romance"], "En la Italia de la guerra, un papá usa el humor y la imaginación para proteger a su hijo."],
+["Mi gran casamiento griego", 95, ["Comedia", "Romance"], "Una mujer de familia griega se enamora de un hombre que no es griego, y todos opinan."],
+["El hijo de la novia", 125, ["Comedia", "Drama"], "Un dueño de restorán vive a mil por hora hasta que su papá le pide ayuda para casarse por la iglesia."],
+["Hechizo de luna", 100, ["Comedia", "Romance"], "Una viuda práctica se compromete con un hombre bueno y se enamora del hermano."],
+["Cuando Harry conoció a Sally", 95, ["Comedia", "Romance"], "Dos conocidos se topan durante años y discuten si hombres y mujeres pueden ser solo amigos."],
+["Orgullo y prejuicio", 125, ["Drama", "Romance"], "Una joven de lengua afilada conoce a un hombre rico que le cae pésimo, y viceversa."],
+["Fargo", 100, ["Crimen", "Suspenso", "Comedia"], "Un vendedor de autos con deudas arma un plan pésimo y una policía embarazada lo va desarmando."],
+["Nueve reinas", 115, ["Crimen", "Suspenso"], "Dos estafadores se conocen de casualidad y les cae el negocio de su vida: unas estampillas falsas."],
+["Entre navajas y secretos", 130, ["Crimen", "Comedia", "Suspenso"], "Muere un escritor millonario y un detective con mucho estilo interroga a toda la familia."],
+["Kill Bill: Volumen 1", 110, ["Acción", "Suspenso"], "Una exasesina despierta después de cuatro años en coma con una lista y mucha determinación."],
+["Duro de matar", 130, ["Acción", "Suspenso"], "Un policía llega a ver a su señora en Navidad y termina descalzo en un edificio tomado."],
+["Secretaria ejecutiva", 115, ["Comedia", "Romance", "Drama"], "Una secretaria con ideas propias aprovecha la ausencia de su jefa para presentar un negocio."],
+["Chef", 115, ["Comedia"], "Un chef renuncia a un restorán famoso y vuelve a cocinar lo que le gusta arriba de un camión."],
+["Un asunto de familia", 120, ["Drama"], "Una familia de Tokio que vive con lo mínimo recoge a una niña que encuentra pasando frío."],
+["El triángulo de la tristeza", 145, ["Comedia", "Drama"], "Dos modelos van a un crucero de ultrarricos y el viaje da vuelta todas las jerarquías."],
+["Jurassic Park", 125, ["Aventura", "Ciencia ficción", "Suspenso"], "Un millonario invita a unos científicos a su parque de dinosaurios antes de abrirlo."],
+["Blade Runner", 115, ["Ciencia ficción", "Suspenso"], "En una ciudad donde nunca para de llover, un policía retirado busca a cuatro replicantes."],
+["Psicosis", 110, ["Terror", "Suspenso"], "Una secretaria huye con plata ajena y se detiene en un motel al costado del camino."],
+["Beetlejuice, el superfantasma", 90, ["Comedia", "Fantasía", "Terror"], "Una pareja de fantasmas novatos contrata a un pésimo especialista para espantar a los nuevos dueños."],
 ["Los increíbles",115,["Animación","Acción"],"Una familia con superpoderes intenta llevar una vida normal hasta que papá extraña los viejos tiempos."],
 ["Coco",105,["Animación","Musical"],"Un niño que sueña con ser músico termina en la Tierra de los Muertos buscando a su tatarabuelo."],
 ["Mi pobre angelito",105,["Comedia"],"La familia se va de viaje y olvida al hijo menor, que defiende la casa de dos ladrones."],
@@ -104,7 +144,7 @@ const SINOPSIS=[
 ];
 
 // País principal de producción. Lo que no aparece acá es Estados Unidos.
-const PAISES={"Francia": ["Amélie"], "España": ["Volver"], "Argentina": ["Relatos salvajes", "El secreto de sus ojos"], "Corea del Sur": ["Parásitos"], "Chile": ["La nana", "Gloria", "Una mujer fantástica"], "México": ["Roma"], "Japón": ["El viaje de Chihiro"], "Reino Unido": ["Billy Elliot", "¿Quién quiere ser millonario?", "Un lugar llamado Notting Hill", "El diario de Bridget Jones", "Harry Potter y la piedra filosofal"], "Irlanda": ["Pobres criaturas"], "Nueva Zelanda": ["El señor de los anillos: El retorno del rey"], "Australia": ["Mad Max: Furia en el camino"], "Alemania": ["El gran hotel Budapest"]};
+const PAISES={"Francia": ["Amélie"], "España": ["Volver"], "Argentina": ["Relatos salvajes", "El secreto de sus ojos", "El hijo de la novia", "Nueve reinas"], "Corea del Sur": ["Parásitos"], "Chile": ["La nana", "Gloria", "Una mujer fantástica"], "México": ["Roma", "El laberinto del fauno"], "Japón": ["El viaje de Chihiro", "Un asunto de familia"], "Reino Unido": ["Billy Elliot", "¿Quién quiere ser millonario?", "Un lugar llamado Notting Hill", "El diario de Bridget Jones", "Harry Potter y la piedra filosofal", "Quiero ser como Beckham", "Mary Poppins", "Charlie y la fábrica de chocolate", "Mamma Mia!", "Orgullo y prejuicio"], "Irlanda": ["Pobres criaturas"], "Nueva Zelanda": ["El señor de los anillos: El retorno del rey"], "Australia": ["Mad Max: Furia en el camino"], "Alemania": ["El gran hotel Budapest"], "Hong Kong": ["Shaolin Soccer"], "Italia": ["Cinema Paradiso", "La vida es bella"], "Suecia": ["El triángulo de la tristeza"]};
 const paisDe=t=>Object.keys(PAISES).find(k=>PAISES[k].includes(t))||'Estados Unidos';
 
 const sinTildes=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
