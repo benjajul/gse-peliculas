@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.venv/
+node_modules/
+__pycache__/
+herramientas/13.geojson
+mapa-socioeconomico-abierto/
