@@ -22,11 +22,17 @@ Cómo publicarla: [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
 | Archivo | Qué tiene |
 |---|---|
 | `index.html` | Estructura, textos y estilos |
-| `app.js` | Mapas, fichas, filtros y buscador |
-| `datos.js` | Personajes, películas, comunas, lugares, matriz GSE y motor de cálculo |
+| `datos.js` | Personajes, comunas, lugares, temáticas, premios, matriz GSE y motor de cálculo |
+| `peliculas.js` | Duración, géneros y sinopsis; esquema de película y revisión de datos |
+| `filtros.js` | Filtros, enlaces y recomendaciones, sin nada de pantalla |
+| `dibujos.js` | Casas y afiches, todos propios |
+| `app.js` | Mapas, fichas, catálogo, guardados y buscador |
 | `gse.js` | GSE por comuna y por 1.640 zonas censales, 2024 (CC BY-SA 4.0) |
 | `geo.js` | Límites comunales simplificados |
 | `herramientas/revisar.js` | Revisa que los datos estén completos |
+| `herramientas/pruebas.js` | Prueba filtros, enlaces, recomendaciones y datos malos |
+| `herramientas/prueba_navegador.py` | Opcional: recorre la página en escritorio y celular |
+| `docs/PRUEBA_CON_USUARIOS.md` | Pauta para probarla con 5 personas |
 | `herramientas/generar_geo.py` | Vuelve a generar `geo.js` |
 | `herramientas/generar_gse.py` | Vuelve a generar `gse.js` desde el proyecto de origen |
 
@@ -50,7 +56,22 @@ En `datos.js`, suma una línea a la lista `P`:
 | `c` | Casa: `torre`, `clasico`, `cite`, `pareada`, `block`, `chalet` o `mansion` |
 | `l` | Lugares (claves de `LUG`) |
 
-Si la película es nueva, agrégala también a `PELI` con su temática, sus premios Oscar y un 1 si ganó mejor película. Después corre `node herramientas/revisar.js`.
+Si la película es nueva, agrégala también a `PELI` (en `datos.js`) con su temática, sus premios Oscar y un 1 si ganó mejor película, y a `SINOPSIS` (en `peliculas.js`) con duración, géneros y una sinopsis propia sin spoilers. Si falta algo, la página lo dice en vez de romperse.
+
+Después corre:
+
+```bash
+node herramientas/revisar.js
+node herramientas/pruebas.js
+```
+
+## Enlaces
+
+Cada vista se puede compartir: `#peli-rocky`, `#rocky-balboa`, `#tema-amor-y-desamor`, `#epoca-1990` o un catálogo filtrado como `#catalogo--epoca-1990--oscar-2`.
+
+## Privacidad
+
+Sin cookies, cuentas ni medición de visitas. Los guardados viven en el navegador de cada persona y se borran desde el catálogo.
 
 ## Límites
 
@@ -58,6 +79,7 @@ Si la película es nueva, agrégala también a `PELI` con su temática, sus prem
 - No sirven para asignar beneficios ni para excluir a nadie.
 - Los datos de cada personaje se infieren de la trama. Las mañas, los pesos y la temática de cada película son criterio propio.
 - Una comuna no define a nadie. En todas vive gente de todos los grupos.
+- La duración de las películas es aproximada, redondeada a 5 minutos.
 - Los lugares salen de guías y prensa: confirma que sigan abiertos.
 - Buscar personajes fuera del elenco con Claude solo funciona en la versión alojada en claude.ai. Acá se pueden armar a mano.
 
