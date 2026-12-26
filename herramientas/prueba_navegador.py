@@ -4,34 +4,49 @@ Uso, dentro de un entorno virtual:
   pip install playwright && playwright install chromium
   python herramientas/prueba_navegador.py
 También acepta una dirección: python herramientas/prueba_navegador.py https://benjajul.github.io/gse-peliculas/
+En celular solo avisa si algo falla.
 """
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright as S
 U=(sys.argv[1] if len(sys.argv)>1 else Path(__file__).resolve().parent.parent.as_uri()+'/')+'index.html'
+R=['inicio','explorar','explorar--personajes','mapa','mapa--todos','mapa--epoca-1990--capa-densidad','mapa--peli-rocky--capa-grupos--cg-ab','peli-parasitos','rocky-balboa','cara','cara--peliculas','cara--comunas','cara--grupos','simulador','comunas','comuna-maipu','coleccion-casa-llena','elenco','elenco--tony-stark--forrest-gump--barbie--michael-corleone','guardados','metodologia','nada-de-nada']
+mal=0
 with S() as p:
     b=p.chromium.launch()
-    for w,t in[(1200,'light'),(390,'light'),(1200,'dark')]:
-        c=b.new_context(viewport={'width':w,'height':900},color_scheme=t);g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)))
-        g.goto(U);g.wait_for_timeout(700)
-        def ok(n,v):print(('bien ' if v else 'FALLA'),w,t,n) if not v or w==1200 and t=='light' else None
-        ok('carga',g.locator('#cargando').count()==0 and g.locator('.pin').count()==5)
-        g.fill('#q','parasi');g.keyboard.press('ArrowDown');g.keyboard.press('ArrowDown');g.keyboard.press('ArrowUp');g.keyboard.press('Enter');g.wait_for_timeout(100)
-        ok('buscar con teclado',g.inner_text('#tE')=='Parásitos')
-        g.click('#fD summary');g.select_option('#fo','2');g.select_option('#fd','1990');n=g.inner_text('#cuenta')
-        ok('filtros combinados y enlace: '+n+' '+g.url.split('#')[1],'oscar-2' in g.url and 'epoca-1990' in g.url)
-        ok('la cinta sigue los filtros',g.locator('#cinta button').count()==int(n.split()[0]))
-        tit=g.locator('#cast .ab').nth(2).get_attribute('data-f');g.locator('#cast .ab').nth(2).click();g.wait_for_timeout(100)
-        ok('abre ficha '+tit,g.inner_text('#tE')==tit and g.locator('#recL button').count()==3 and len(g.inner_text('#fSin'))>20)
-        g.go_back();g.wait_for_timeout(300);ok('atrás conserva filtros y foco',g.inner_text('#cuenta')==n and g.evaluate("document.activeElement.dataset.f")==tit)
-        g.locator('#cast .est').nth(0).click();g.locator('#cast .ab').nth(1).click();g.click('#vuelve');g.wait_for_timeout(200);ok('botón volver',g.inner_text('#cuenta')==n and not g.is_visible('#vuelve'))
-        g.reload();g.wait_for_timeout(700);ok('recargar conserva filtros y guardados',g.inner_text('#cuenta')==n and g.locator('#cast .est[aria-pressed=true]').count()==1)
-        g.locator('.chip.t').click();ok('quitar filtros',g.inner_text('#cuenta')=='100 películas')
-        g.click('#fu') if g.is_visible('#fu') else (g.click('#fD summary'),g.click('#fu'));ok('solo guardados',g.inner_text('#cuenta')=='1 de 100 películas')
-        g.click('#gB');g.click('#gB');ok('borrar guardados y vacío','Todavía no guardas' in g.inner_text('#cast'))
-        g.locator('#cast [data-k]').click();g.fill('#fq','zzz');ok('sin resultados','Nadie calza' in g.inner_text('#cast'));g.fill('#fq','')
-        g.click('#quien [data-w=gente]');g.select_option('#fs','AB');ok('personajes por grupo: '+g.inner_text('#cuenta'),'personajes' in g.inner_text('#cuenta'));g.locator('#cast .ab').first.click();g.wait_for_timeout(100);ok('ficha personaje con foco',g.is_visible('#ficha') and g.evaluate('document.activeElement.id')=='nom')
-        g.click('[data-v=epoca]');g.click('[data-v=tema]');g.click('[data-v=todos]')
-        ok('sin desborde horizontal',g.evaluate('document.documentElement.scrollWidth')<=w)
+    for w in(1280,390):
+        c=b.new_context(viewport={'width':w,'height':900},accept_downloads=True);g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)))
+        def ok(n,v):
+            global mal
+            if not v:mal+=1
+            if not v or w==1280:print(('bien ' if v else 'FALLA'),w,n)
+        def ir(h):g.evaluate("h=>{location.hash=h}",h);g.wait_for_timeout(90)
+        g.goto(U);g.wait_for_timeout(700);ok('carga','favoritos' in g.inner_text('h1'))
+        for h in R:
+            ir(h);d=g.evaluate('document.documentElement.scrollWidth')
+            if d>w:ok(f'desborde en {h}: {d}',0)
+        g.fill('#q','parasi');g.keyboard.press('ArrowDown');g.keyboard.press('Enter');g.wait_for_timeout(100);ok('buscador global',g.inner_text('h1')=='Parásitos')
+        g.fill('#q','cerrill');g.keyboard.press('Enter');g.wait_for_timeout(100);ok('busca comunas',g.inner_text('h1')=='Cerrillos')
+        ir('explorar')
+        if w<900:g.click('#filD summary')
+        g.select_option('#f_oscar','2');g.select_option('#f_epoca','1990');n=g.inner_text('#cu');ok('filtros: '+n+' '+g.url.split('#')[1],'oscar-2' in g.url)
+        g.locator('#res .tj > a').nth(2).click();g.wait_for_timeout(100);t=g.inner_text('h1');g.go_back();g.wait_for_timeout(200);ok('atrás conserva filtros: '+t,g.inner_text('#cu')==n)
+        ir('catalogo--epoca-1990--oscar-2');ok('enlace antiguo',g.inner_text('#cu')==n)
+        ir('explorar--personajes')
+        if w<900:g.click('#filD summary')
+        g.fill('#fq','zzz');ok('vacío','Nadie calza' in g.inner_text('#res'));g.locator('#res [data-quita="*"]').click()
+        for i in(0,1):g.locator('#res [data-e]').nth(i).click()
+        ok('bandeja',g.is_visible('#ban') and '2 elegidos' in g.inner_text('#ban'));g.locator('#ban a').first.click();g.wait_for_timeout(100);ok('cara a cara desde bandeja','km' in g.inner_text('#dr'))
+        with g.expect_download() as d:g.click('#dcsv')
+        ok('descarga tabla',d.value.suggested_filename.endswith('.csv'))
+        g.click('#dimg');g.wait_for_function("document.getElementById('dlI').naturalWidth>0",timeout=15000);ok('imagen',g.evaluate("document.getElementById('dlI').naturalWidth")==1080)
+        g.click('#dlC');ir('simulador--amelie-poulain');g.click('[data-pre=loto]');x=g.inner_text('#sr');ok('simulador: '+x[:150].replace('\n',' '),'ingreso' in x);g.click('#sg');u=g.url;g.goto('about:blank');g.goto(u);g.wait_for_timeout(500);ok('escenario en enlace','ingreso' in g.inner_text('#sr'))
+        ir('guardados');ok('escenario guardado','Amélie' in g.inner_text('#v'))
+        ir('mapa--tema-amor-y-desamor');g.click('#play');g.wait_for_timeout(200);a=g.inner_text('#pt');g.wait_for_timeout(2700);ok('recorrido '+a+' → '+g.inner_text('#pt'),g.inner_text('#pt').startswith('2 de'));g.click('#play')
+        v0=g.get_attribute('#mG','viewBox');g.locator('#mm [data-zoom]').first.click();ok('zoom',g.get_attribute('#mG','viewBox')!=v0)
+        ir('mapa--todos');g.select_option('#k_sector','Oriente');g.select_option('#k_grupo','AB');ok('mapa con filtros: '+g.inner_text('#mp')[:60].replace('\n',' '),'sector-oriente' in g.url);g.locator('#mm .pin').first.click();ok('elige en el mapa','ficha' in g.inner_text('#mp') or 'Conocer' in g.inner_text('#mp'))
+        ir('rocky-balboa');g.click('[data-g="p:rocky-balboa"]');g.reload();g.wait_for_timeout(500);ok('guardado persiste',g.get_attribute('[data-g="p:rocky-balboa"]','aria-pressed')=='true');g.click('[data-capa=B]');g.locator('#hP [data-z="400"]').click(force=True);ok('zona: '+g.inner_text('#iP'),'hogares' in g.inner_text('#iP'))
+        for h,t in[('tema-amor-y-desamor','Mapa'),('epoca-1980','Mapa'),('elenco-completo','Mapa'),('ciudad','ciudad'),('como','calcula')]:ir(h);ok('enlace viejo '+h,t in g.inner_text('h1'))
         ok('sin errores '+str(er),not er);c.close()
     b.close()
+sys.exit(1 if mal else 0)

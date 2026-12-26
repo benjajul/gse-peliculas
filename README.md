@@ -14,27 +14,35 @@ Cómo publicarla: [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
 
 1. **GSE.** Matriz del modelo AIM 2023: educación y ocupación del principal sostenedor, más ingreso del hogar según cuántos viven en él.
 2. **Comuna.** GSE estimado para 2024 por comuna y zona censal. El calce es 35% según cuánto pesa ese grupo en la comuna y 65% según cinco «mañas»: vida de barrio, carrete y cultura, verde y cerro, todo a la mano, casa con patio.
-3. **Casi empates.** Si hay comunas a 5 puntos o menos de la mejor, el personaje va a la que tiene menos vecinos de película. Así aparecen las 34.
+3. **Casi empates.** Si hay comunas a 5 puntos o menos de la mejor, el personaje va a la que tiene menos vecinos de película. Así aparecen las 34. Después la comuna queda fija en `FIJAS` (en `datos.js`), para que nadie se mude cuando se agrega más gente.
 4. **Sector.** Dentro de la comuna, el pin cae en una zona censal donde su grupo pesa harto. Nunca en una manzana ni en una casa.
 
 ## Archivos
 
-| Archivo | Qué tiene |
+El código va en cuatro capas, cada una en su archivo. Es HTML, CSS y JavaScript sin librerías ni compilación.
+
+| Capa | Archivo | Qué tiene |
+|---|---|---|
+| Datos | `datos.js` | Personajes, comunas, lugares, temáticas, premios, matriz GSE y cálculo base |
+| | `peliculas.js` | Duración, géneros, país principal y sinopsis de cada película |
+| | `gse.js` | GSE por comuna y por 1.640 zonas censales, 2024 (CC BY-SA 4.0) |
+| | `geo.js` | Límites comunales simplificados |
+| Procesamiento | `modelo.js` | Escenarios, distancias, mezclas, cara a cara, solidez y colecciones |
+| | `filtros.js` | Filtros, enlaces y recomendaciones |
+| Visualización | `graficos.js` | Mapas, barras, portada e imagen para compartir |
+| | `dibujos.js` | Casas y afiches, todos propios |
+| | `estilos.css` | Colores, letras y tamaños |
+| Interacción | `app.js` | Pantallas, navegación, buscador y guardados |
+| | `index.html` | Menú y texto de «Cómo se calcula» |
+
+| Herramienta | Para qué |
 |---|---|
-| `index.html` | Estructura, textos y estilos |
-| `datos.js` | Personajes, comunas, lugares, temáticas, premios, matriz GSE y motor de cálculo |
-| `peliculas.js` | Duración, géneros y sinopsis; esquema de película y revisión de datos |
-| `filtros.js` | Filtros, enlaces y recomendaciones, sin nada de pantalla |
-| `dibujos.js` | Casas y afiches, todos propios |
-| `app.js` | Mapas, fichas, catálogo, guardados y buscador |
-| `gse.js` | GSE por comuna y por 1.640 zonas censales, 2024 (CC BY-SA 4.0) |
-| `geo.js` | Límites comunales simplificados |
 | `herramientas/revisar.js` | Revisa que los datos estén completos |
-| `herramientas/pruebas.js` | Prueba filtros, enlaces, recomendaciones y datos malos |
+| `herramientas/fijar_comunas.js` | Fija la comuna de los personajes nuevos |
+| `herramientas/pruebas.js` | Prueba modelo, filtros, enlaces y datos malos |
 | `herramientas/prueba_navegador.py` | Opcional: recorre la página en escritorio y celular |
+| `herramientas/generar_geo.py`, `generar_gse.py` | Vuelven a generar `geo.js` y `gse.js` |
 | `docs/PRUEBA_CON_USUARIOS.md` | Pauta para probarla con 5 personas |
-| `herramientas/generar_geo.py` | Vuelve a generar `geo.js` |
-| `herramientas/generar_gse.py` | Vuelve a generar `gse.js` desde el proyecto de origen |
 
 ## Agregar un personaje
 
@@ -56,22 +64,36 @@ En `datos.js`, suma una línea a la lista `P`:
 | `c` | Casa: `torre`, `clasico`, `cite`, `pareada`, `block`, `chalet` o `mansion` |
 | `l` | Lugares (claves de `LUG`) |
 
-Si la película es nueva, agrégala también a `PELI` (en `datos.js`) con su temática, sus premios Oscar y un 1 si ganó mejor película, y a `SINOPSIS` (en `peliculas.js`) con duración, géneros y una sinopsis propia sin spoilers. Si falta algo, la página lo dice en vez de romperse.
+Si la película es nueva, agrégala también a `PELI` (en `datos.js`) con su temática, sus premios Oscar y un 1 si ganó mejor película, y a `SINOPSIS` (en `peliculas.js`) con duración, géneros y una sinopsis propia sin spoilers. Si no es de Estados Unidos, súmala a `PAISES`. Si falta algo, la página lo dice en vez de romperse.
 
 Después corre:
 
 ```bash
 node herramientas/revisar.js
+node herramientas/fijar_comunas.js
 node herramientas/pruebas.js
 ```
 
+Si cambias el modelo o los pesos, usa `node herramientas/fijar_comunas.js --todos`: recalcula a todo el elenco y puede mudar a varios.
+
 ## Enlaces
 
-Cada vista se puede compartir: `#peli-rocky`, `#rocky-balboa`, `#tema-amor-y-desamor`, `#epoca-1990` o un catálogo filtrado como `#catalogo--epoca-1990--oscar-2`.
+Cada pantalla se puede compartir:
+
+| Enlace | Abre |
+|---|---|
+| `#explorar--epoca-1990--oscar-2` | Películas filtradas |
+| `#peli-rocky`, `#rocky-balboa`, `#comuna-maipu` | Una ficha |
+| `#mapa--tema-amor-y-desamor` | El mapa con esa selección |
+| `#cara--personajes--tony-stark--amelie-poulain` | Un cara a cara |
+| `#simulador--amelie-poulain` | El simulador; si cambias algo, el enlace lo recuerda |
+| `#elenco--tony-stark--barbie` | Un elenco armado |
+
+Los enlaces de versiones anteriores siguen funcionando.
 
 ## Privacidad
 
-Sin cookies, cuentas ni medición de visitas. Los guardados viven en el navegador de cada persona y se borran desde el catálogo.
+Sin cookies, cuentas ni medición de visitas. Los guardados viven en el navegador de cada persona y se borran desde «Guardados».
 
 ## Límites
 

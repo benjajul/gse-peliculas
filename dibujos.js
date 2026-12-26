@@ -18,21 +18,21 @@ function casa(t){return `<svg viewBox="0 0 320 196" aria-hidden="true"><rect wid
 // ---- Afiches tipográficos: color y motivo según la temática ----
 const C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`,H=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
 const AF={
-'Familia y vida diaria':['#1f5f54',()=>H('M20 300V215L70 170L120 215V300z','#f2e7d3')+H('M100 300V235L145 195L190 235V300z','#ffc61a')+R(55,235,26,30,'#1f5f54')+R(133,250,24,50,'#1f5f54')],
-'Amor y desamor':['#a81f2d',()=>C(80,225,52,'#ffb3a3')+C(125,225,52,'#ffc61a','fill-opacity=".85"')],
-'Crimen y mafia':['#1c1510',()=>H('M100 150L175 300H25z','#ffc61a')+C(100,150,12,'#fff')+R(92,240,16,60,'#1c1510')+C(100,230,13,'#1c1510')],
-'Acción y héroes':['#a63a0c',()=>[0,1,2,3,4].map(k=>H(`M${10+k*42} 300L${70+k*42} 160L${84+k*42} 160L${34+k*42} 300z`,k%2?'#ffc61a':'#ffe3b0')).join('')],
-'Plata y desigualdad':['#4a3d10',()=>[0,1,2,3].map(k=>R(18+k*43,275-k*32,36,25+k*32,k==3?'#ffc61a':'#e2d6bd')).join('')+C(164,155,14,'#ffc61a')],
-'Trabajo y ambición':['#1d466d',()=>R(20,200,40,100,'#9fc0dc')+R(66,165,48,135,'#fff')+R(120,215,34,85,'#9fc0dc')+R(160,185,28,115,'#ffc61a')+[0,1,2,3,4].map(k=>R(76,178+k*22,28,9,'#1d466d')).join('')],
-'Crecer y encontrarse':['#ffc61a',()=>C(100,225,48,'#c9231a')+H('M0 300V250Q100 205 200 250V300z','#1c1510')+H('M90 300L98 232H104L122 300z','#ffc61a')],
-'Música y escenario':['#532863',()=>C(100,230,62,'#1c1510')+C(100,230,44,'none','stroke="#8b6a97" stroke-width="2"')+C(100,230,20,'#ffc61a')+C(100,230,4,'#1c1510')],
-'Deporte y superación':['#0e5233',()=>[0,1,2].map(k=>R(0,190+k*32,200,7,'#fff')).join('')+R(24,170,14,130,'#c9231a')+R(162,170,14,130,'#ffc61a')],
-'Futuro y espacio':['#10263d',()=>C(100,225,42,'#ff8a5c')+`<ellipse cx="100" cy="225" rx="78" ry="16" fill="none" stroke="#ffe3b0" stroke-width="6" transform="rotate(-16 100 225)"/>`+C(35,170,3,'#fff')+C(168,165,4,'#fff')+C(180,275,3,'#fff')],
-'Magia y aventura':['#38347f',()=>H('M0 300L60 195L105 260L145 180L200 300z','#8f8bd8')+H('M145 180L163 218L146 212L130 211z','#fff')+H('M55 165L59 176L70 180L59 184L55 195L51 184L40 180L51 176z','#ffc61a')],
-'Miedo y mente':['#360d12',()=>C(140,195,34,'#f2e7d3')+H('M0 300V268H200V300z','#120406')+R(56,185,10,90,'#120406')+H('M61 215L30 185M61 200L92 172M61 230L88 212','none','stroke="#120406" stroke-width="7"')],
-'Otras':['#5a4a44',()=>R(40,190,120,80,'#ffc61a')+H('M85 210L125 230L85 250z','#5a4a44')]};
+'Familia y vida diaria':['#3f5a4c',()=>H('M20 300V215L70 170L120 215V300z','#f2e7d3')+H('M100 300V235L145 195L190 235V300z','#dba24e')+R(55,235,26,30,'#3f5a4c')+R(133,250,24,50,'#3f5a4c')],
+'Amor y desamor':['#8c3f38',()=>C(80,225,52,'#eab9a4')+C(125,225,52,'#dba24e','fill-opacity=".85"')],
+'Crimen y mafia':['#171a19',()=>H('M100 150L175 300H25z','#dba24e')+C(100,150,12,'#fff')+R(92,240,16,60,'#171a19')+C(100,230,13,'#171a19')],
+'Acción y héroes':['#8a4428',()=>[0,1,2,3,4].map(k=>H(`M${10+k*42} 300L${70+k*42} 160L${84+k*42} 160L${34+k*42} 300z`,k%2?'#dba24e':'#efdcb8')).join('')],
+'Plata y desigualdad':['#4d4326',()=>[0,1,2,3].map(k=>R(18+k*43,275-k*32,36,25+k*32,k==3?'#dba24e':'#e2d6bd')).join('')+C(164,155,14,'#dba24e')],
+'Trabajo y ambición':['#33475a',()=>R(20,200,40,100,'#9fb4c2')+R(66,165,48,135,'#fff')+R(120,215,34,85,'#9fb4c2')+R(160,185,28,115,'#dba24e')+[0,1,2,3,4].map(k=>R(76,178+k*22,28,9,'#33475a')).join('')],
+'Crecer y encontrarse':['#dba24e',()=>C(100,225,48,'#a14b38')+H('M0 300V250Q100 205 200 250V300z','#171a19')+H('M90 300L98 232H104L122 300z','#dba24e')],
+'Música y escenario':['#473848',()=>C(100,230,62,'#171a19')+C(100,230,44,'none','stroke="#85758a" stroke-width="2"')+C(100,230,20,'#dba24e')+C(100,230,4,'#171a19')],
+'Deporte y superación':['#39513f',()=>[0,1,2].map(k=>R(0,190+k*32,200,7,'#fff')).join('')+R(24,170,14,130,'#a14b38')+R(162,170,14,130,'#dba24e')],
+'Futuro y espacio':['#1f2f3a',()=>C(100,225,42,'#d98567')+`<ellipse cx="100" cy="225" rx="78" ry="16" fill="none" stroke="#efdcb8" stroke-width="6" transform="rotate(-16 100 225)"/>`+C(35,170,3,'#fff')+C(168,165,4,'#fff')+C(180,275,3,'#fff')],
+'Magia y aventura':['#3b3f5c',()=>H('M0 300L60 195L105 260L145 180L200 300z','#8d93b8')+H('M145 180L163 218L146 212L130 211z','#fff')+H('M55 165L59 176L70 180L59 184L55 195L51 184L40 180L51 176z','#dba24e')],
+'Miedo y mente':['#3a2022',()=>C(140,195,34,'#f2e7d3')+H('M0 300V268H200V300z','#161011')+R(56,185,10,90,'#161011')+H('M61 215L30 185M61 200L92 172M61 230L88 212','none','stroke="#161011" stroke-width="7"')],
+'Otras':['#5a4a44',()=>R(40,190,120,80,'#dba24e')+H('M85 210L125 230L85 250z','#5a4a44')]};
 // El título va como texto real encima del dibujo; así se lee, se busca y no salta al cargar.
-function afiche(f){const[c,m]=AF[f.tema]||AF.Otras,oscuro=c!='#ffc61a',e=String(f.titulo).replace(/[&<>"']/g,z=>'&#'+z.charCodeAt(0)+';');
- return `<span class="afiche${e.length>26?' largo':''}" style="background:${c};color:${oscuro?'#fff':'#1c1510'}"><svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"${f.id.length%2?' style="transform:scaleX(-1)"':''}>${m()}</svg><span>${e}</span></span>`}
+function afiche(f){const[c,m]=AF[f.tema]||AF.Otras,oscuro=c!='#dba24e',e=String(f.titulo).replace(/[&<>"']/g,z=>'&#'+z.charCodeAt(0)+';');
+ return `<span class="afiche${e.length>26?' largo':''}" style="background:${c};color:${oscuro?'#fff':'#171a19'}"><svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"${f.id.length%2?' style="transform:scaleX(-1)"':''}>${m()}</svg><span>${e}</span></span>`}
 return{casa,CASAS,afiche};
 })();

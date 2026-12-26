@@ -9,7 +9,8 @@ Dura unos 10 minutos por persona. Pásale tu celular con la página abierta, pí
 | 3. Abre a uno de sus personajes. ¿Por qué quedó ahí? | Nombra el grupo, una pista o una maña |
 | 4. Busca una de los 90 que haya ganado mejor película | Usa dos filtros |
 | 5. Vuelve a la lista de resultados | Vuelve sin empezar de nuevo |
-| 6. Guárdala y después encuéntrala entre tus guardados | Usa la estrella y «Solo mis guardados» |
+| 6. Guárdala y después encuéntrala entre tus guardados | Usa la estrella y el menú «Guardados» |
+| 7. Cámbiale la vida a un personaje hasta que se mude de comuna | Llega al simulador y dice qué cambio lo movió |
 
 Anota por tarea: si lo logró, cuánto se demoró y **dónde se trabó**. Lo que se repita en 2 o más personas se arregla primero.
 

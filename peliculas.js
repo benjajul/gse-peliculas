@@ -45,7 +45,7 @@ const SINOPSIS=[
 ["Mad Max: Furia en el camino",120,["Acción","Ciencia ficción"],"En un desierto sin ley, una conductora rebelde escapa con las prisioneras del tirano."],
 ["Una batalla tras otra",160,["Suspenso","Acción"],"Un exrevolucionario escondido debe volver a la acción cuando un viejo enemigo va por su hija."],
 ["Parásitos",130,["Drama","Suspenso"],"Una familia sin pega se va colando, uno a uno, en la casa de una familia rica."],
-["La nana",95,["Drama","Chilena"],"Después de décadas en la misma casa, una trabajadora defiende su lugar cuando llega ayuda nueva."],
+["La nana",95,["Drama"],"Después de décadas en la misma casa, una trabajadora defiende su lugar cuando llega ayuda nueva."],
 ["El gran Gatsby",145,["Romance","Drama"],"Un millonario misterioso da fiestas enormes esperando que una sola persona aparezca."],
 ["Anora",140,["Drama","Comedia"],"Una bailarina se casa con el hijo de un oligarca y la familia de él parte a deshacer el cuento."],
 ["Nomadland",110,["Drama"],"Una mujer que lo perdió todo recorre el país viviendo en su furgón."],
@@ -66,8 +66,8 @@ const SINOPSIS=[
 ["Mente indomable",125,["Drama"],"Un joven que limpia pisos resuelve problemas imposibles, pero le cuesta hablar de sí mismo."],
 ["Ni idea",95,["Comedia","Romance"],"La más popular del colegio arregla la vida amorosa de todos sin entender la propia."],
 ["Barbie",115,["Fantasía","Comedia"],"Una muñeca sale de su mundo perfecto y descubre que el real funciona bastante distinto."],
-["Gloria",110,["Drama","Romance","Chilena"],"Separada y con los hijos grandes, sale a bailar y se da otra oportunidad."],
-["Una mujer fantástica",105,["Drama","Chilena"],"Tras la muerte de su pareja, una mujer trans pelea por su derecho a despedirse."],
+["Gloria",110,["Drama","Romance"],"Separada y con los hijos grandes, sale a bailar y se da otra oportunidad."],
+["Una mujer fantástica",105,["Drama"],"Tras la muerte de su pareja, una mujer trans pelea por su derecho a despedirse."],
 ["Pobres criaturas",140,["Fantasía","Comedia"],"Una mujer con mente nueva sale a conocer el mundo sin pedirle permiso a nadie."],
 ["La La Land",130,["Romance","Musical"],"Una actriz y un pianista se enamoran mientras cada uno persigue su sueño."],
 ["Whiplash",105,["Drama","Musical"],"Un baterista joven se exige hasta el límite por un profesor que nunca está conforme."],
@@ -103,6 +103,10 @@ const SINOPSIS=[
 ["Sexto sentido",105,["Terror","Suspenso"],"Un psicólogo intenta ayudar a un niño que ve cosas que los demás no ven."]
 ];
 
+// País principal de producción. Lo que no aparece acá es Estados Unidos.
+const PAISES={"Francia": ["Amélie"], "España": ["Volver"], "Argentina": ["Relatos salvajes", "El secreto de sus ojos"], "Corea del Sur": ["Parásitos"], "Chile": ["La nana", "Gloria", "Una mujer fantástica"], "México": ["Roma"], "Japón": ["El viaje de Chihiro"], "Reino Unido": ["Billy Elliot", "¿Quién quiere ser millonario?", "Un lugar llamado Notting Hill", "El diario de Bridget Jones", "Harry Potter y la piedra filosofal"], "Irlanda": ["Pobres criaturas"], "Nueva Zelanda": ["El señor de los anillos: El retorno del rey"], "Australia": ["Mad Max: Furia en el camino"], "Alemania": ["El gran hotel Budapest"]};
+const paisDe=t=>Object.keys(PAISES).find(k=>PAISES[k].includes(t))||'Estados Unidos';
+
 const sinTildes=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const slug=s=>sinTildes(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const decada=a=>a?Math.floor(a/10)*10:0;
@@ -118,6 +122,6 @@ for(let i=P.length-1;i>=0;i--)if(!validaPersonaje(P[i])){console.warn('Personaje
 // Esquema estable de película. Lo que no se sabe queda en null y la página lo dice.
 const FICHAS={};
 for(const [titulo,min,generos,sinopsis] of SINOPSIS){const g=P.find(p=>p.p==titulo),[tema,oscars,mejor]=PELI[titulo]||['Otras',0,0];
- if(g)FICHAS[titulo]={id:slug(titulo),titulo,anio:g.a||null,generos,min,sinopsis,tema,oscars,mejor:!!mejor}}
-const fichaDe=(titulo,p)=>FICHAS[titulo]||{id:slug(titulo),titulo,anio:p?.a||null,generos:p?.g?[p.g]:[],min:null,sinopsis:null,tema:PELI[titulo]?.[0]||(TEMAS.includes(p?.tm)?p.tm:'Otras'),oscars:PELI[titulo]?.[1]||0,mejor:!!PELI[titulo]?.[2]};
+ if(g)FICHAS[titulo]={id:slug(titulo),titulo,anio:g.a||null,generos,min,sinopsis,pais:paisDe(titulo),tema,oscars,mejor:!!mejor}}
+const fichaDe=(titulo,p)=>FICHAS[titulo]||{id:slug(titulo),titulo,anio:p?.a||null,generos:p?.g?[p.g]:[],min:null,sinopsis:null,pais:null,tema:PELI[titulo]?.[0]||(TEMAS.includes(p?.tm)?p.tm:'Otras'),oscars:PELI[titulo]?.[1]||0,mejor:!!PELI[titulo]?.[2]};
 const duracion=m=>m?`aprox. ${Math.floor(m/60)?Math.floor(m/60)+' h ':''}${m%60?m%60+' min':''}`.trim():null;

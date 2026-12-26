@@ -1,0 +1,57 @@
+// ---------- Visualización: piezas que reciben datos y devuelven dibujo. No guardan estado ----------
+const {casa,CASAS,afiche}=DIBUJOS;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pct=v=>String(Math.round(v*10)/10).replace('.',',')+'%',plural=(n,a,b)=>`${n} ${n==1?a:b}`;
+// AB, C1a y C1b van en tonos terracota porque juntos son el ABC1; de C2 hacia abajo se pasa a marfil y salvia.
+const TONO={AB:'#d0725c',C1a:'#df9780',C1b:'#ecbba8',C2:'#efe7d8',C3:'#cbd3bc',D:'#a3b595',E:'#7f977a'};
+const marca=g=>`<span class="g" style="background:${TONO[g]}">${g}</span>`;
+const leyenda=()=>`<div class="ley">${G7.map(g=>`<span><i style="background:${TONO[g]}"></i>${g}</span>`).join('')}<span class="s">AB + C1a + C1b = ABC1</span></div>`;
+const barra=(v,gr)=>{const T=v.reduce((a,b)=>a+b,0)||1;return `<div class="barra${gr?' gr':''}" role="img" aria-label="${G7.map((g,i)=>v[i]?g+' '+pct(100*v[i]/T):'').filter(Boolean).join(', ')}">${v.map((n,i)=>n?`<i style="flex:${n};background:${TONO[G7[i]]}">${gr&&n/T>.075?G7[i]:''}</i>`:'').join('')}</div>`};
+// Barra grande + corchete ABC1 + tabla para quien prefiera leer los números
+function barraTabla(v,que){const T=v.reduce((a,b)=>a+b,0)||1,a=abc1(v);return `${barra(v,1)}${a?`<div class="abc" style="width:${100*a/T}%">ABC1 ${pct(100*a/T)}</div>`:''}<details class="tab"><summary>Ver en tabla</summary><table><thead><tr><th>Grupo</th><th>${que}</th></tr></thead><tbody>${G7.map((g,i)=>`<tr><td>${marca(g)} ${GSE[g][0]}</td><td class="n">${pct(100*v[i]/T)}</td></tr>`).join('')}</tbody></table></details>`}
+const mezclaCol=(a,b,f)=>`color-mix(in oklab,${a},${b} ${Math.round(100*Math.min(1,Math.max(0,f)))}%)`;
+const RAMPA={terra:['#2a2a27','#8f4334','#f0a58f'],salvia:['#262c29','#5f7159','#d3e0c5']},tonoR=(r,f)=>f<.5?mezclaCol(RAMPA[r][0],RAMPA[r][1],f*2):mezclaCol(RAMPA[r][1],RAMPA[r][2],f*2-1),grad=r=>`<span class="grad" style="background:linear-gradient(90deg,${RAMPA[r]})"></span>`;
+
+// ---- Mapa ----
+const FONDO=GEO.fondo.map(d=>`<path d="${d}" fill="#1b201e" stroke="#101312"/>`).join('');
+const capaComunas=(pinta,sel)=>Object.entries(GEO.comunas).map(([n,c])=>{const[f,t]=pinta(n);return `<path data-c="${n}" d="${c.d}" fill="${f}" stroke="${n==sel?'#fff':'#101312'}" stroke-width="${n==sel?4:1.4}"><title>${n}${t?': '+t:''}</title></path>`}).join('');
+const zCache={};
+function capaZonas(g){const k=G7.indexOf(g);if(!zCache[g]){const m=ZONAS.map(z=>z[2][k]).sort((a,b)=>a-b)[Math.floor(ZONAS.length*.97)];zCache[g]={max:Math.round(m/10),h:ZONAS.map((z,i)=>`<path data-z="${i}" d="${z[5]}" fill="${tonoR('terra',z[2][k]/m)}"/>`).join('')+Object.values(GEO.comunas).map(c=>`<path d="${c.d}" fill="none" stroke="#e9e2d5" stroke-opacity=".45" pointer-events="none"/>`).join('')}}return zCache[g]}
+const bordes=(l,w=3)=>l.map((n,i)=>`<path d="${GEO.comunas[n].d}" fill="none" stroke="#fff" stroke-width="${i?w*.6:w*1.3}" pointer-events="none"/>`).join('');
+function renglones(t){const o=[''];t.split(' ').forEach(w=>{const u=o[o.length-1];if(u&&(u+' '+w).length>13)o.push(w);else o[o.length-1]=u?u+' '+w:w});return o.slice(0,3)}
+function separa(q,w,h,b0=40){for(let n=0;n<220;n++){let mov=0;for(let i=0;i<q.length;i++)for(let j=i+1;j<q.length;j++){const a=q[i],b=q[j],dx=b.x-a.x||.5,dy=b.y-a.y||.3,ox=w(a,b)-Math.abs(dx),oy=h(a,b)-Math.abs(dy);if(ox>0&&oy>0){mov=1;if(ox<oy){const s=Math.sign(dx)*ox/2;a.x-=s;b.x+=s}else{const s=Math.sign(dy)*oy/2;a.y-=s;b.y+=s}}}
+ q.forEach(p=>{p.x=Math.min(GEO.w-b0,Math.max(b0,p.x));p.y=Math.min(GEO.h-b0*1.35,Math.max(b0*.8,p.y))});if(!mov)break}}
+// Un pincho por personaje. it: [{p,id,com}]. F agranda en pantallas chicas.
+let nClip=0;
+function pines(it,F=1,sel){const q=it.map((o,i)=>{const c=sector(gseDe(o.p),o.com,o.p.n),m=it.filter(z=>z.com==o.com),j=m.indexOf(o);return{...o,cx:c.x,cy:c.y,x:c.x+(j-(m.length-1)/2)*40,y:c.y-20}});separa(q,()=>118*F,()=>120*F,58*F);
+ return q.map(o=>`<path d="M${o.x} ${o.y}L${o.cx} ${o.cy}" stroke="#e9e2d5" stroke-width="2.5"/><circle cx="${o.cx}" cy="${o.cy}" r="5" fill="#e9e2d5"/>`).join('')+q.map(o=>{const k='kl'+nClip++,g=gseDe(o.p);
+  return `<g class="pin${o.id==sel?' on':''}" tabindex="0" role="button" data-p="${o.id}" aria-label="${g} ${esc(o.p.n)}, en ${o.com}" transform="translate(${o.x} ${o.y}) scale(${F})"><clipPath id="${k}"><circle r="34"/></clipPath><g clip-path="url(#${k})"><g transform="translate(-54 -38) scale(.34 .39)">${casa(o.p.c).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g></g><circle class="o" r="35" fill="none" stroke="#e9e2d5" stroke-width="3"/><g transform="translate(27 -27)"><rect x="-17" y="-12" width="36" height="23" rx="4" fill="${TONO[g]}"/><text x="1" y="5" text-anchor="middle" font-size="15" font-weight="700" fill="#171a19">${g}</text> </g>${renglones(o.p.n).map((t,j)=>`<text y="${53+j*18}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" stroke="#101312" stroke-width="5" paint-order="stroke">${esc(t)}</text>`).join(' ')}</g>`}).join('')}
+function burbujas(z,chica,sel){const q=Object.keys(z).map(n=>({n,k:z[n],r:Math.min(34,(chica?18:13)+Math.sqrt(z[n])*(chica?4:4.4)),x:GEO.comunas[n].x,y:GEO.comunas[n].y}));separa(q,(a,b)=>a.r+b.r+3,(a,b)=>a.r+b.r+3);
+ return q.map(o=>`<g class="pin${o.n==sel?' on':''}" tabindex="0" role="button" data-b="${o.n}" aria-label="${o.k} en ${o.n}" transform="translate(${o.x} ${o.y})"><circle class="o" r="${o.r}" fill="#e9e2d5" stroke="#101312" stroke-width="3"/><text y="${chica?8:7}" text-anchor="middle" font-size="${chica?23:19}" font-weight="700" fill="#171a19">${o.k}</text></g>`).join('')}
+const rotulo=(n,x,y)=>{const a=x>430?'end':x<200?'start':'middle';return `<text x="${x}" y="${y}" text-anchor="${a}" font-size="25" font-weight="700" fill="#fff" stroke="#101312" stroke-width="6" paint-order="stroke" pointer-events="none">${n}</text>`};
+const marco=(id,cont,ley,et,zoom=1)=>`<div class="mapa"><svg id="${id}" viewBox="0 0 ${GEO.w} ${GEO.h}" role="group" aria-label="${et}">${FONDO}${cont}</svg>${zoom?`<div class="zoom"><button data-zoom="${id}" data-d=".7" aria-label="Acercar el mapa">+</button><button data-zoom="${id}" data-d="1.43" aria-label="Alejar el mapa">−</button><button class="t" data-zoom="${id}" data-d="0" aria-label="Todo: restablecer la vista del mapa">Todo</button></div>`:''}<div class="mley" id="${id}L">${ley}</div></div>`;
+
+// ---- Comparaciones ----
+const puntaje=(t,v,max=100,cl='',txt)=>`<div class="pun"><span>${t}</span><i class="${cl}" style="width:${100*v/max}%"></i><span>${txt??Math.round(v)}</span></div>`;
+const mananas=(a,b,A,B)=>`<div class="man">${MANAS.map((m,i)=>`<div><div class="ex"><b>${m[0]}</b><span class="n s">${a[i]}${b?` / ${b[i]}`:''}</span></div><div class="ln" role="img" aria-label="${m[0]}: ${A} ${a[i]} de 10${b?`, ${B} ${b[i]} de 10`:''}"><span class="pt A" style="left:${a[i]*10}%"></span>${b?`<span class="pt B" style="left:${b[i]*10}%${a[i]==b[i]?';transform:scale(.55)':''}"></span>`:''}</div></div>`).join('')}</div>${b?`<div class="ley sep"><span><i style="background:var(--terra-t);border-radius:50%"></i>${A}</span><span><i style="background:var(--salvia)"></i>${B}</span></div>`:''}`;
+
+// ---- Portada: Santiago de noche con pantalla al aire libre. Dibujo propio ----
+function portada(){let v='';const T=[[640,300,46],[690,250,58],[752,330,40],[796,280,52],[1190,270,56],[1250,320,44],[1298,240,60],[1362,300,50],[1416,265,54]];
+ T.forEach(([x,y,w],k)=>{v+=`<rect x="${x}" y="${y}" width="${w}" height="${620-y}" fill="${k%2?'#1f2623':'#262e2a'}"/>`;for(let j=0;j<9;j++)for(let i=0;i<3;i++)if((k*7+j*5+i*3)%4==0&&y+14+j*24<500)v+=`<rect x="${x+8+i*(w-14)/3}" y="${y+14+j*24}" width="7" height="10" fill="#ecc27a" opacity=".85"/>`});
+ let a='';for(let f=0;f<3;f++)for(let i=0;i<9-f;i++){const x=800+f*22+i*52-f*12,y=548+f*30;a+=`<path d="M${x} ${y+14}q2-12 12-13l5-9h16l6 9q9 1 9 13z" fill="${['#0c0f0e','#121614','#0a0c0b'][f]}"/><circle cx="${x+3}" cy="${y+9}" r="1.8" fill="#d0725c"/>`}
+ return `<svg viewBox="0 0 1480 640" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="ci" x2="0" y2="1"><stop stop-color="#171a19"/><stop offset=".62" stop-color="#5a372f"/><stop offset="1" stop-color="#b65c48"/></linearGradient><linearGradient id="so"><stop offset=".34" stop-color="#171a19"/><stop offset=".6" stop-color="#171a19" stop-opacity="0"/></linearGradient><linearGradient id="ha" x1="1" x2="0"><stop stop-color="#efe7d8" stop-opacity=".5"/><stop offset="1" stop-color="#efe7d8" stop-opacity="0"/></linearGradient></defs><rect width="1480" height="640" fill="url(#ci)"/>
+<path d="M300 420L430 300L500 350L640 190L720 270L800 210L930 100L1040 215L1110 170L1230 260L1330 165L1480 280V640H300z" fill="#6d4238"/><path d="M930 100L975 147L955 176L932 160L908 186L886 137zM640 190L676 226L655 246L634 232L612 222zM1330 165L1366 191L1345 215L1322 200L1300 194z" fill="#efe0d0"/><path d="M300 480L520 380L700 420L900 340L1100 410L1300 350L1480 420V640H300z" fill="#3e2c27"/>${v}
+<rect x="884" y="470" width="12" height="80" fill="#0c0f0e"/><rect x="1140" y="470" width="12" height="80" fill="#0c0f0e"/><rect x="852" y="292" width="332" height="190" fill="#0c0f0e"/><rect x="862" y="302" width="312" height="170" fill="#efe7d8"/><path d="M862 472V420L930 372L985 412L1050 350L1120 402L1174 378V472z" fill="#cbd3bc"/><path d="M862 472V446Q1010 408 1174 440V472z" fill="#7f977a"/><path d="M1018 442C980 398 984 350 1018 350S1056 398 1018 442z" fill="#a14b38"/><circle cx="1018" cy="380" r="13" fill="#efe7d8"/>
+<path d="M0 560H1480V640H0z" fill="#1a1f1d"/>${a}<rect width="1480" height="640" fill="url(#so)"/></svg>`}
+
+// ---- Imagen para compartir (1080 × 1080) ----
+async function imagen({titulo,izq,der,centro,pie,marcas}){await Promise.race([Promise.allSettled([document.fonts.load('60px "DM Serif Display"'),document.fonts.load('600 40px "IBM Plex Mono"')]),new Promise(r=>setTimeout(r,1500))]);
+ const c=document.createElement('canvas');c.width=c.height=1080;const x=c.getContext('2d'),S='"DM Serif Display",Georgia,serif',M='"IBM Plex Mono",monospace',W='Manrope,sans-serif';
+ const cabe=(t,X,Y,w,px,al,f=S)=>{x.textAlign=al;let n=px;do{x.font=`${n}px ${f}`;n-=2}while(x.measureText(t).width>w&&n>18);x.fillText(t,X,Y)};
+ const parte=(t,X,Y,w,px)=>{x.font=`${px}px ${S}`;x.textAlign='left';let l='',y=Y;for(const p of t.split(' ')){if(x.measureText(l+p).width>w&&l){x.fillText(l,X,y);l='';y+=px*1.06}l+=p+' '}x.fillText(l,X,y);return y};
+ x.fillStyle='#171a19';x.fillRect(0,0,1080,1080);x.fillStyle='#b65c48';x.fillRect(60,60,90,6);x.fillStyle='#e9e2d5';parte(titulo,60,140,960,62);
+ x.save();x.translate(250,262);x.scale(.905,.905);for(const n in GEO.comunas){const p=new Path2D(GEO.comunas[n].d),k=marcas.findIndex(m=>m.c==n);x.save();x.beginPath();x.rect(0,0,GEO.w,GEO.h);x.clip();x.fillStyle=k<0?'#2c3431':marcas[k].col;x.fill(p);x.strokeStyle='#171a19';x.lineWidth=2;x.stroke(p);x.restore()}
+ if(marcas.length==2){const[a,b]=marcas.map(m=>GEO.comunas[m.c]);x.strokeStyle='#fff';x.lineWidth=4;x.setLineDash([12,9]);x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();x.setLineDash([])}x.restore();
+ const lado=(o,X,al)=>{x.fillStyle=o.col;cabe(o.n,X,905,440,46,al);x.fillStyle='#e9e2d5';cabe(o.s,X,948,440,28,al,W)};if(izq)lado(izq,60,'left');if(der)lado(der,1020,'right');
+ x.fillStyle='#e9e2d5';if(centro)cabe(centro,540,320,900,54,'center',M);x.fillStyle='#b9b3a6';cabe(pie,540,1030,960,25,'center',W);
+ return new Promise(r=>c.toBlob(r,'image/png'))}
