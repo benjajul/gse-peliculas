@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright as S
 U=(sys.argv[1] if len(sys.argv)>1 else Path(__file__).resolve().parent.parent.as_uri()+'/')+'index.html'
-R=['inicio','explorar','explorar--personajes','mapa','mapa--todos','mapa--epoca-1990--capa-densidad','mapa--peli-rocky--capa-grupos--cg-ab','peli-parasitos','rocky-balboa','cara','cara--peliculas','cara--comunas','cara--grupos','simulador','comunas','comuna-maipu','coleccion-casa-llena','elenco','elenco--tony-stark--forrest-gump--barbie--michael-corleone','guardados','metodologia','nada-de-nada']
+R=['inicio','explorar','explorar--personajes','mapa','mapa--todos','mapa--epoca-1990--capa-densidad','mapa--peli-rocky--capa-grupos--cg-ab','peli-parasitos','rocky-balboa','cara','cara--peliculas','cara--comunas','cara--grupos','simulador','comunas','comuna-maipu','coleccion-casa-llena','elenco','explorar--series','sagas','saga-star-wars','mapa--saga-clasicos-de-disney','peli-breaking-bad','peli-la-sirenita','explorar--personajes--saga-star-wars--tipo-peliculas','elenco--tony-stark--forrest-gump--barbie--michael-corleone','guardados','metodologia','nada-de-nada']
 mal=0
 with S() as p:
     b=p.chromium.launch()
@@ -27,6 +27,11 @@ with S() as p:
             if d>w:ok(f'desborde en {h}: {d}',0)
         g.fill('#q','parasi');g.keyboard.press('ArrowDown');g.keyboard.press('Enter');g.wait_for_timeout(100);ok('buscador global',g.inner_text('h1')=='Parásitos')
         g.fill('#q','cerrill');g.keyboard.press('Enter');g.wait_for_timeout(100);ok('busca comunas',g.inner_text('h1')=='Cerrillos')
+        g.fill('#q','disney');g.keyboard.press('Enter');g.wait_for_timeout(100);ok('busca saga',g.inner_text('h1')=='Clásicos de Disney')
+        g.locator('#sm .pin').first.click();g.wait_for_timeout(100);ok('burbuja de saga lleva a comuna','comuna-' in g.url)
+        ir('explorar');g.click('[data-q=series]');g.wait_for_timeout(100);ok('series: '+g.inner_text('#cu')+' '+g.url.split('#')[1],g.inner_text('#cu')=='25 series')
+        g.locator('#res .tj > a').first.click();g.wait_for_timeout(100);ok('ficha de serie: '+g.inner_text('.meta').replace('\n',' '),'Series' in g.inner_text('.migas'))
+        ir('cara--peliculas--peli--x');g.select_option('#da','breaking-bad');ok('compara serie','km' in g.inner_text('#dr'))
         ir('explorar')
         if w<900:g.click('#filD summary')
         g.select_option('#f_oscar','2');g.select_option('#f_epoca','1990');n=g.inner_text('#cu');ok('filtros: '+n+' '+g.url.split('#')[1],'oscar-2' in g.url)

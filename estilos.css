@@ -78,3 +78,5 @@ footer{border-top:1px solid var(--linea);margin-top:40px;padding-block:28px}
 @media(max-width:900px){.sim>#sr{position:static!important}}
 #simR{display:none}@media(max-width:900px){#simR{display:block;position:sticky;top:0;z-index:20;background:var(--grafito2);border-bottom:2px solid var(--terra);padding:10px 14px;margin:18px 0 0;font-weight:600}.sim>#sr{order:0}}
 .sec+.sec:not(.marfil){padding-top:0}
+.afiche img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#tmdb{display:flex;align-items:center;gap:12px;flex:1 0 100%}#tmdb img{height:14px;width:auto}
+.sg{grid-template-rows:auto 1fr auto auto}.abanico{display:flex;height:150px;margin:-4px 0 10px}.abanico .afiche{width:92px;flex:none;height:auto;aspect-ratio:2/3;margin-right:-34px;box-shadow:-3px 0 10px #0006}.abanico .afiche:nth-child(n+2){filter:brightness(.8)}.abanico .afiche>span{display:none}

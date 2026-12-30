@@ -1,6 +1,66 @@
 // ---------- Fichas de películas ----------
-// [título, duración aproximada en minutos (redondeada a 5), géneros, sinopsis propia y sin spoilers]
+// [título, duración aproximada en minutos (redondeada a 5; 0 si es serie), géneros, sinopsis propia y sin spoilers]
 const SINOPSIS=[
+["La amenaza fantasma", 135, ["Ciencia ficción", "Aventura"], "Dos Jedi protegen a una reina y conocen en un planeta desértico a un niño con un talento fuera de serie."],
+["El ataque de los clones", 140, ["Ciencia ficción", "Aventura", "Romance"], "Un joven aprendiz cuida a una senadora mientras aparece un ejército que nadie recuerda haber pedido."],
+["La venganza de los Sith", 140, ["Ciencia ficción", "Aventura", "Drama"], "La República se cae a pedazos y un Jedi brillante empieza a escuchar malos consejos."],
+["Rogue One", 135, ["Ciencia ficción", "Aventura", "Acción"], "Un grupo de desconocidos se junta para robar los planos del arma más peligrosa de la galaxia."],
+["El Imperio contraataca", 125, ["Ciencia ficción", "Aventura"], "Los rebeldes arrancan por media galaxia y un joven busca a un maestro en un pantano."],
+["El regreso del Jedi", 130, ["Ciencia ficción", "Aventura"], "Hay que rescatar a un amigo, convencer a un papá y ganarse a unos peluditos del bosque."],
+["El despertar de la Fuerza", 140, ["Ciencia ficción", "Aventura"], "Una chatarrera y un soldado arrepentido encuentran un robot que todos andan buscando."],
+["El hobbit: Un viaje inesperado", 170, ["Fantasía", "Aventura"], "A un hobbit muy casero le llegan trece enanos a comer y sale de viaje sin pañuelo."],
+["El señor de los anillos: La comunidad del anillo", 180, ["Fantasía", "Aventura"], "Nueve compañeros muy distintos salen a destruir un anillo que todos quisieran quedarse."],
+["El señor de los anillos: Las dos torres", 180, ["Fantasía", "Aventura", "Acción"], "El grupo se separó, un reino duda y los árboles empiezan a perder la paciencia."],
+["Los juegos del hambre: Balada de pájaros cantores y serpientes", 155, ["Aventura", "Suspenso", "Drama"], "Décadas antes, un joven de familia arruinada debe guiar a una cantante en los juegos."],
+["Los juegos del hambre", 140, ["Aventura", "Ciencia ficción", "Drama"], "Una joven se ofrece en lugar de su hermana para un torneo televisado donde solo uno sobrevive."],
+["Los juegos del hambre: En llamas", 145, ["Aventura", "Ciencia ficción", "Suspenso"], "Los ganadores vuelven a casa, pero el gobierno no está contento con el final que tuvieron."],
+["Los juegos del hambre: Sinsajo. Parte 1", 125, ["Ciencia ficción", "Drama", "Suspenso"], "Una rebelión escondida bajo tierra necesita una cara, y Katniss no está segura de prestarla."],
+["Los juegos del hambre: Sinsajo. Parte 2", 135, ["Ciencia ficción", "Aventura", "Drama"], "La rebelión llega a la capital y ya no está tan claro quién es quién."],
+["Blancanieves y los siete enanos", 85, ["Animación", "Fantasía", "Musical"], "Una princesa arranca de su madrastra y encuentra una casa muy chica y muy desordenada."],
+["Pinocho", 90, ["Animación", "Fantasía", "Musical"], "Un carpintero solo pide un deseo y su marioneta despierta con ganas de meterse en problemas."],
+["Dumbo", 65, ["Animación", "Musical"], "En un circo nace un elefantito con orejas enormes y casi nadie sabe verle la gracia."],
+["La Cenicienta", 75, ["Animación", "Romance", "Musical"], "Una joven que hace todo el trabajo de la casa consigue permiso, vestido y hora límite para ir a un baile."],
+["Alicia en el país de las maravillas", 75, ["Animación", "Fantasía", "Aventura"], "Una niña aburrida sigue a un conejo con reloj y cae en un lugar donde nada calza."],
+["Peter Pan", 75, ["Animación", "Fantasía", "Aventura"], "Tres hermanos londinenses salen volando por la ventana hacia una isla donde nadie crece."],
+["La dama y el vagabundo", 75, ["Animación", "Romance"], "Una perrita de casa y un perro sin dueño comparten un plato de tallarines."],
+["La bella durmiente", 75, ["Animación", "Fantasía", "Romance"], "Tres hadas crían en secreto a una princesa para protegerla de una maldición con rueca."],
+["El libro de la selva", 80, ["Animación", "Aventura", "Musical"], "Un oso relajado y una pantera responsable discuten cómo criar a un niño en la selva."],
+["Los aristogatos", 80, ["Animación", "Comedia", "Musical"], "Una gata muy fina y sus tres gatitos quedan botados en el campo y un gato callejero los acompaña."],
+["Robin Hood", 85, ["Animación", "Aventura", "Comedia"], "Un zorro muy hábil devuelve a la gente lo que el príncipe les cobró en impuestos."],
+["La sirenita", 85, ["Animación", "Romance", "Musical"], "Una sirena que colecciona cosas humanas hace un trato con letra chica para conocer la superficie."],
+["La bella y la bestia", 85, ["Animación", "Romance", "Musical"], "Una lectora empedernida se queda en un castillo encantado a cambio de la libertad de su papá."],
+["Aladdín", 90, ["Animación", "Aventura", "Musical"], "Un joven sin un peso encuentra una lámpara y tres deseos que se gastan rápido."],
+["El rey león", 90, ["Animación", "Aventura", "Musical"], "Un cachorro heredero se aleja de su tierra y aprende a vivir sin preocupaciones, por un rato."],
+["El jorobado de Notre Dame", 90, ["Animación", "Drama", "Musical"], "El campanero de una catedral, que nunca ha salido de ella, se escapa por un día a la fiesta de la ciudad."],
+["Hércules", 95, ["Animación", "Aventura", "Comedia"], "Un joven con demasiada fuerza busca entrenador para convertirse en héroe."],
+["Mulán", 90, ["Animación", "Aventura", "Musical"], "Una joven ocupa el lugar de su papá en el ejército y se hace pasar por hombre."],
+["Tarzán", 90, ["Animación", "Aventura"], "Un hombre criado por gorilas conoce a los primeros humanos de su vida."],
+["Lilo y Stitch", 85, ["Animación", "Comedia", "Ciencia ficción"], "Dos hermanas adoptan a un perro muy raro que en realidad viene de otro planeta."],
+["Breaking Bad", 0, ["Drama", "Crimen", "Suspenso"], "Un profesor de química recibe una mala noticia y decide usar lo que sabe para el peor negocio posible."],
+["Los Soprano", 0, ["Drama", "Crimen"], "Un jefe de la mafia va al psicólogo porque dos familias al mismo tiempo son demasiado."],
+["Friends", 0, ["Comedia", "Romance"], "Seis amigos de veintitantos comparten deptos, café y todos los detalles de su vida."],
+["El Chavo del 8", 0, ["Comedia"], "La vida en una vecindad donde todos se deben algo, sobre todo la renta."],
+["Yo soy Betty, la fea", 0, ["Comedia", "Romance"], "La persona más capaz de una empresa de moda es la que tienen escondida en una bodega."],
+["La casa de papel", 0, ["Crimen", "Suspenso", "Acción"], "Un hombre muy meticuloso junta a ocho ladrones para el robo más planificado de España."],
+["El juego del calamar", 0, ["Suspenso", "Drama"], "Cientos de personas endeudadas aceptan jugar juegos de niños por un premio enorme y un costo terrible."],
+["Juego de tronos", 0, ["Fantasía", "Drama", "Aventura"], "Varias familias pelean por una silla incómoda mientras se acerca el invierno más largo."],
+["The Office", 0, ["Comedia"], "Un equipo graba el día a día de una oficina que vende papel y no pasa casi nada, por suerte."],
+["Stranger Things", 0, ["Ciencia ficción", "Terror", "Aventura"], "En un pueblo de los ochenta desaparece un niño y sus amigos encuentran a una niña con poderes."],
+["Los 80", 0, ["Drama"], "Una familia de clase media santiaguina vive la década de los ochenta entre la crisis, la tele y el país."],
+["Casado con hijos", 0, ["Comedia"], "Un vendedor de zapatos, su señora alérgica al trabajo doméstico y dos hijos sin remedio."],
+["31 minutos", 0, ["Comedia", "Musical"], "Un noticiero hecho por títeres donde la noticia es lo de menos."],
+["Downton Abbey", 0, ["Drama", "Romance"], "Los de arriba y los de abajo comparten la misma mansión inglesa, pero no la misma escalera."],
+["Succession", 0, ["Drama", "Comedia"], "Cuatro hermanos pelean por quedarse con la empresa del papá, que no piensa soltarla."],
+["Mad Men", 0, ["Drama"], "Una agencia de publicidad en los sesenta donde todos venden felicidad y pocos la encuentran."],
+["The Bear", 0, ["Drama", "Comedia"], "Un chef premiado vuelve a su ciudad a salvar la sanguchería que le dejó su hermano."],
+["Malcolm el de en medio", 0, ["Comedia"], "Un niño con mente brillante intenta sobrevivir a su propia familia."],
+["La niñera", 0, ["Comedia", "Romance"], "Una vendedora de cosméticos toca el timbre de una mansión y la contratan para cuidar niños."],
+["Sex and the City", 0, ["Comedia", "Romance"], "Cuatro amigas conversan en el desayuno todo lo que no salió bien la noche anterior."],
+["Dr. House", 0, ["Drama", "Suspenso"], "Un médico genial y pésimo para tratar gente resuelve casos que nadie entiende."],
+["Gilmore Girls", 0, ["Comedia", "Drama"], "Una mamá joven y su hija hablan rapidísimo y toman café en un pueblo donde todos opinan."],
+["Ted Lasso", 0, ["Comedia", "Drama", "Deporte"], "Un entrenador de fútbol americano llega a Inglaterra a dirigir un deporte que no conoce."],
+["Merlina", 0, ["Comedia", "Fantasía", "Suspenso"], "La hija más seria de una familia muy peculiar llega a un internado y encuentra un misterio."],
+["The Big Bang Theory", 0, ["Comedia", "Romance"], "Unos científicos brillantes tienen problemas con todo lo que no sea ciencia, partiendo por la vecina."],
 ["Jerry Maguire", 140, ["Comedia", "Romance", "Deporte"], "Un representante de deportistas escribe lo que de verdad piensa de su pega y se queda con un solo cliente."],
 ["Quiero ser como Beckham", 110, ["Comedia", "Deporte"], "Una joven de familia india en Londres juega fútbol a escondidas de sus papás."],
 ["Shaolin Soccer", 115, ["Comedia", "Deporte", "Acción"], "Un maestro de kung-fu arma un equipo de fútbol con sus hermanos, que ya habían colgado todo."],
@@ -144,7 +204,12 @@ const SINOPSIS=[
 ];
 
 // País principal de producción. Lo que no aparece acá es Estados Unidos.
-const PAISES={"Francia": ["Amélie"], "España": ["Volver"], "Argentina": ["Relatos salvajes", "El secreto de sus ojos", "El hijo de la novia", "Nueve reinas"], "Corea del Sur": ["Parásitos"], "Chile": ["La nana", "Gloria", "Una mujer fantástica"], "México": ["Roma", "El laberinto del fauno"], "Japón": ["El viaje de Chihiro", "Un asunto de familia"], "Reino Unido": ["Billy Elliot", "¿Quién quiere ser millonario?", "Un lugar llamado Notting Hill", "El diario de Bridget Jones", "Harry Potter y la piedra filosofal", "Quiero ser como Beckham", "Mary Poppins", "Charlie y la fábrica de chocolate", "Mamma Mia!", "Orgullo y prejuicio"], "Irlanda": ["Pobres criaturas"], "Nueva Zelanda": ["El señor de los anillos: El retorno del rey"], "Australia": ["Mad Max: Furia en el camino"], "Alemania": ["El gran hotel Budapest"], "Hong Kong": ["Shaolin Soccer"], "Italia": ["Cinema Paradiso", "La vida es bella"], "Suecia": ["El triángulo de la tristeza"]};
+const PAISES={"Francia": ["Amélie"], "España": ["Volver", "La casa de papel"], "Argentina": ["Relatos salvajes", "El secreto de sus ojos", "El hijo de la novia", "Nueve reinas"], "Corea del Sur": ["Parásitos", "El juego del calamar"], "Chile": ["La nana", "Gloria", "Una mujer fantástica", "Los 80", "Casado con hijos", "31 minutos"], "México": ["Roma", "El laberinto del fauno", "El Chavo del 8"], "Japón": ["El viaje de Chihiro", "Un asunto de familia"], "Reino Unido": ["Billy Elliot", "¿Quién quiere ser millonario?", "Un lugar llamado Notting Hill", "El diario de Bridget Jones", "Harry Potter y la piedra filosofal", "Quiero ser como Beckham", "Mary Poppins", "Charlie y la fábrica de chocolate", "Mamma Mia!", "Orgullo y prejuicio", "Downton Abbey"], "Irlanda": ["Pobres criaturas"], "Nueva Zelanda": ["El señor de los anillos: El retorno del rey", "El hobbit: Un viaje inesperado", "El señor de los anillos: La comunidad del anillo", "El señor de los anillos: Las dos torres"], "Australia": ["Mad Max: Furia en el camino"], "Alemania": ["El gran hotel Budapest"], "Hong Kong": ["Shaolin Soccer"], "Italia": ["Cinema Paradiso", "La vida es bella"], "Suecia": ["El triángulo de la tristeza"], "Colombia": ["Yo soy Betty, la fea"]};
+// Sagas y mundos, en el orden de la historia (Disney va por año de estreno)
+const SAGAS={"Star Wars": ["La amenaza fantasma", "El ataque de los clones", "La venganza de los Sith", "Rogue One", "La guerra de las galaxias", "El Imperio contraataca", "El regreso del Jedi", "El despertar de la Fuerza"], "El señor de los anillos": ["El hobbit: Un viaje inesperado", "El señor de los anillos: La comunidad del anillo", "El señor de los anillos: Las dos torres", "El señor de los anillos: El retorno del rey"], "Los juegos del hambre": ["Los juegos del hambre: Balada de pájaros cantores y serpientes", "Los juegos del hambre", "Los juegos del hambre: En llamas", "Los juegos del hambre: Sinsajo. Parte 1", "Los juegos del hambre: Sinsajo. Parte 2"], "Clásicos de Disney": ["Blancanieves y los siete enanos", "Pinocho", "Dumbo", "La Cenicienta", "Alicia en el país de las maravillas", "Peter Pan", "La dama y el vagabundo", "La bella durmiente", "El libro de la selva", "Los aristogatos", "Robin Hood", "La sirenita", "La bella y la bestia", "Aladdín", "El rey león", "El jorobado de Notre Dame", "Hércules", "Mulán", "Tarzán", "Lilo y Stitch"]};
+const sagaDe=t=>Object.keys(SAGAS).find(k=>SAGAS[k].includes(t))||'';
+// Series: título -> temporadas. 0 = sigue al aire o no se cuenta en temporadas
+const SERIES={"Breaking Bad": 5, "Los Soprano": 6, "Friends": 10, "El Chavo del 8": 0, "Yo soy Betty, la fea": 0, "La casa de papel": 0, "El juego del calamar": 3, "Juego de tronos": 8, "The Office": 9, "Stranger Things": 5, "Los 80": 7, "Casado con hijos": 0, "31 minutos": 0, "Downton Abbey": 6, "Succession": 4, "Mad Men": 7, "The Bear": 0, "Malcolm el de en medio": 7, "La niñera": 6, "Sex and the City": 6, "Dr. House": 8, "Gilmore Girls": 7, "Ted Lasso": 0, "Merlina": 0, "The Big Bang Theory": 12};
 const paisDe=t=>Object.keys(PAISES).find(k=>PAISES[k].includes(t))||'Estados Unidos';
 
 const sinTildes=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -162,6 +227,6 @@ for(let i=P.length-1;i>=0;i--)if(!validaPersonaje(P[i])){console.warn('Personaje
 // Esquema estable de película. Lo que no se sabe queda en null y la página lo dice.
 const FICHAS={};
 for(const [titulo,min,generos,sinopsis] of SINOPSIS){const g=P.find(p=>p.p==titulo),[tema,oscars,mejor]=PELI[titulo]||['Otras',0,0];
- if(g)FICHAS[titulo]={id:slug(titulo),titulo,anio:g.a||null,generos,min,sinopsis,pais:paisDe(titulo),tema,oscars,mejor:!!mejor}}
-const fichaDe=(titulo,p)=>FICHAS[titulo]||{id:slug(titulo),titulo,anio:p?.a||null,generos:p?.g?[p.g]:[],min:null,sinopsis:null,pais:null,tema:PELI[titulo]?.[0]||(TEMAS.includes(p?.tm)?p.tm:'Otras'),oscars:PELI[titulo]?.[1]||0,mejor:!!PELI[titulo]?.[2]};
+ if(g)FICHAS[titulo]={id:slug(titulo),titulo,anio:g.a||null,generos,min,sinopsis,pais:paisDe(titulo),tema,oscars,mejor:!!mejor,saga:sagaDe(titulo),serie:titulo in SERIES}}
+const fichaDe=(titulo,p)=>FICHAS[titulo]||{id:slug(titulo),titulo,anio:p?.a||null,generos:p?.g?[p.g]:[],min:null,sinopsis:null,pais:null,tema:PELI[titulo]?.[0]||(TEMAS.includes(p?.tm)?p.tm:'Otras'),oscars:PELI[titulo]?.[1]||0,mejor:!!PELI[titulo]?.[2],saga:'',serie:false};
 const duracion=m=>m?`aprox. ${Math.floor(m/60)?Math.floor(m/60)+' h ':''}${m%60?m%60+' min':''}`.trim():null;

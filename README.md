@@ -2,7 +2,7 @@
 
 Si los personajes del cine vivieran en Santiago, ¿en qué comuna caerían?
 
-Página interactiva que toma personajes de 140 películas, infiere su grupo socioeconómico (GSE) a partir de la trama y los ubica en las 34 comunas del Gran Santiago, con su casa, sus panoramas y sus picadas. La idea es acercar las ciencias sociodemográficas y territoriales a la gente, con humor y sin tecnicismos.
+Página interactiva que toma personajes de 175 películas y 25 series, infiere su grupo socioeconómico (GSE) a partir de la trama y los ubica en las 34 comunas del Gran Santiago, con su casa, sus panoramas y sus picadas. La idea es acercar las ciencias sociodemográficas y territoriales a la gente, con humor y sin tecnicismos.
 
 ## Verla
 
@@ -32,6 +32,7 @@ El código va en cuatro capas, cada una en su archivo. Es HTML, CSS y JavaScript
 | Visualización | `graficos.js` | Mapas, barras, portada e imagen para compartir |
 | | `dibujos.js` | Casas y afiches, todos propios |
 | | `estilos.css` | Colores, letras y tamaños |
+| | `portadas.js` | Direcciones de las portadas de TMDB. Lo escribe la herramienta |
 | Interacción | `app.js` | Pantallas, navegación, buscador y guardados |
 | | `index.html` | Menú y texto de «Cómo se calcula» |
 
@@ -39,6 +40,7 @@ El código va en cuatro capas, cada una en su archivo. Es HTML, CSS y JavaScript
 |---|---|
 | `herramientas/revisar.js` | Revisa que los datos estén completos |
 | `herramientas/fijar_comunas.js` | Fija la comuna de los personajes nuevos |
+| `herramientas/portadas.js` | Busca las portadas en TMDB. Ver `docs/PORTADAS.md` |
 | `herramientas/version.js` | Marca la versión de cada archivo en `index.html`. Córrelo siempre antes de subir |
 | `herramientas/pruebas.js` | Prueba modelo, filtros, enlaces y datos malos |
 | `herramientas/prueba_navegador.py` | Opcional: recorre la página en escritorio y celular |
@@ -78,6 +80,13 @@ node herramientas/pruebas.js
 
 Si cambias el modelo o los pesos, usa `node herramientas/fijar_comunas.js --todos`: recalcula a todo el elenco y puede mudar a varios.
 
+## Sagas y series
+
+En `peliculas.js`:
+
+- `SAGAS`: nombre de la saga y sus películas, en orden. Cada saga nueva aparece sola en la portada, el buscador, los filtros y el mapa. La frase de su página va en `FRASE`, en `app.js`.
+- `SERIES`: título y número de temporadas (0 si sigue al aire). En `SINOPSIS`, una serie lleva 0 en la duración.
+
 ## Enlaces
 
 Cada pantalla se puede compartir:
@@ -85,6 +94,8 @@ Cada pantalla se puede compartir:
 | Enlace | Abre |
 |---|---|
 | `#explorar--epoca-1990--oscar-2` | Películas filtradas |
+| `#explorar--series` | Las series |
+| `#saga-star-wars` | Una saga completa |
 | `#peli-rocky`, `#rocky-balboa`, `#comuna-maipu` | Una ficha |
 | `#mapa--tema-amor-y-desamor` | El mapa con esa selección |
 | `#cara--personajes--tony-stark--amelie-poulain` | Un cara a cara |

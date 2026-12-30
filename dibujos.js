@@ -20,7 +20,7 @@ const C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>
 const AF={
 'Familia y vida diaria':['#3f5a4c',()=>H('M20 300V215L70 170L120 215V300z','#f2e7d3')+H('M100 300V235L145 195L190 235V300z','#dba24e')+R(55,235,26,30,'#3f5a4c')+R(133,250,24,50,'#3f5a4c')],
 'Amor y desamor':['#8c3f38',()=>C(80,225,52,'#eab9a4')+C(125,225,52,'#dba24e','fill-opacity=".85"')],
-'Crimen y mafia':['#171a19',()=>H('M100 150L175 300H25z','#dba24e')+C(100,150,12,'#fff')+R(92,240,16,60,'#171a19')+C(100,230,13,'#171a19')],
+'Crimen y mafia':['#40352f',()=>H('M100 150L175 300H25z','#dba24e')+C(100,150,12,'#fff')+R(92,240,16,60,'#171a19')+C(100,230,13,'#171a19')],
 'Acción y héroes':['#8a4428',()=>[0,1,2,3,4].map(k=>H(`M${10+k*42} 300L${70+k*42} 160L${84+k*42} 160L${34+k*42} 300z`,k%2?'#dba24e':'#efdcb8')).join('')],
 'Plata y desigualdad':['#4d4326',()=>[0,1,2,3].map(k=>R(18+k*43,275-k*32,36,25+k*32,k==3?'#dba24e':'#e2d6bd')).join('')+C(164,155,14,'#dba24e')],
 'Trabajo y ambición':['#33475a',()=>R(20,200,40,100,'#9fb4c2')+R(66,165,48,135,'#fff')+R(120,215,34,85,'#9fb4c2')+R(160,185,28,115,'#dba24e')+[0,1,2,3,4].map(k=>R(76,178+k*22,28,9,'#33475a')).join('')],
@@ -32,7 +32,9 @@ const AF={
 'Miedo y mente':['#3a2022',()=>C(140,195,34,'#f2e7d3')+H('M0 300V268H200V300z','#161011')+R(56,185,10,90,'#161011')+H('M61 215L30 185M61 200L92 172M61 230L88 212','none','stroke="#161011" stroke-width="7"')],
 'Otras':['#5a4a44',()=>R(40,190,120,80,'#dba24e')+H('M85 210L125 230L85 250z','#5a4a44')]};
 // El título va como texto real encima del dibujo; así se lee, se busca y no salta al cargar.
+// Si hay portada de TMDB va encima; si no carga, queda el afiche propio.
+const conPortada=t=>typeof PORTADAS!='undefined'&&Object.hasOwn(PORTADAS,t)&&/^\/[\w.-]+$/.test(PORTADAS[t][2])&&PORTADAS[t],foto=t=>{const p=conPortada(t);return p?`<img src="https://image.tmdb.org/t/p/w342${p[2]}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''};
 function afiche(f){const[c,m]=AF[f.tema]||AF.Otras,oscuro=c!='#dba24e',e=String(f.titulo).replace(/[&<>"']/g,z=>'&#'+z.charCodeAt(0)+';');
- return `<span class="afiche${e.length>26?' largo':''}" style="background:${c};color:${oscuro?'#fff':'#171a19'}"><svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"${f.id.length%2?' style="transform:scaleX(-1)"':''}>${m()}</svg><span>${e}</span></span>`}
-return{casa,CASAS,afiche};
+ return `<span class="afiche${e.length>26?' largo':''}" style="background:${c};color:${oscuro?'#fff':'#171a19'}"><svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"${f.id.length%2?' style="transform:scaleX(-1)"':''}>${m()}</svg><span>${e}</span>${foto(f.titulo)}</span>`}
+return{casa,CASAS,afiche,conPortada};
 })();

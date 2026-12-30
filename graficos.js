@@ -1,5 +1,5 @@
 // ---------- Visualización: piezas que reciben datos y devuelven dibujo. No guardan estado ----------
-const {casa,CASAS,afiche}=DIBUJOS;
+const {casa,CASAS,afiche,conPortada}=DIBUJOS;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const pct=v=>String(Math.round(v*10)/10).replace('.',',')+'%',plural=(n,a,b)=>`${n} ${n==1?a:b}`;
 // AB, C1a y C1b van en tonos terracota porque juntos son el ABC1; de C2 hacia abajo se pasa a marfil y salvia.

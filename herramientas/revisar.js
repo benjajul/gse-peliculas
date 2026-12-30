@@ -14,7 +14,7 @@ for(const p of P){
   for(const l of p.l){if(!LUG[l])e(`lugar desconocido: ${l}`);else if(p.k&&LUG[l][2]==='bar')e(`hay menores y ${l} es un bar`)}
   const c=orden(p)[0].n;n[c]=(n[c]||0)+1;
 }
-console.log(`${P.length} personajes, ${new Set(P.map(p=>p.p)).size} películas, ${Object.keys(n).length} de ${Object.keys(COM).length} comunas`);
+console.log(`${P.length} personajes, ${new Set(P.map(p=>p.p)).size} títulos, ${Object.keys(n).length} de ${Object.keys(COM).length} comunas`);
 console.log(Object.entries(n).sort((a,b)=>b[1]-a[1]).map(([c,k])=>`${c} ${k}`).join(' · '));
 if(err.length){console.error('\nErrores:\n- '+err.join('\n- '));process.exit(1)}
 console.log('Todo en orden.');
